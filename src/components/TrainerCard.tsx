@@ -83,6 +83,7 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
     startY: number;
   } | null>(null);
   const suppressCanvasClickRef = useRef<{ target: PartyPointerTarget; until: number } | null>(null);
+  const removeTouchHandledRef = useRef(false);
   const [isEditingName, setIsEditingName] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [showSpriteSelector, setShowSpriteSelector] = useState(false);
@@ -629,7 +630,9 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
     if (!gesture || gesture.moved) return;
     const dx = clientX - gesture.startX;
     const dy = clientY - gesture.startY;
-    if (dx * dx + dy * dy > 16) {
+    // A finger tap jitters more than a mouse click. Keep that inside a tap
+    // so the second tap can deselect instead of counting as a drag.
+    if (dx * dx + dy * dy > 12 * 12) {
       gesture.moved = true;
     }
   };
@@ -691,7 +694,7 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
 
   const handleMouseMove = (e: React.MouseEvent) => {
     notePointerMove(e.clientX, e.clientY);
-    if (!isDragging) return;
+    if (!isDragging || (pointerGestureRef.current && !pointerGestureRef.current.moved)) return;
     
     const cardRect = cardRef.current?.getBoundingClientRect();
     if (!cardRect) return;
@@ -726,7 +729,11 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
 
   // Touch event handlers for mobile dragging
   const handleTouchStart = (e: React.TouchEvent, index?: number, type?: 'trainer' | 'trainerName') => {
-    e.preventDefault(); // Prevent default touch behavior
+    const touched = e.target as HTMLElement | null;
+    if (touched?.closest('button')) {
+      return;
+    }
+    if (e.cancelable) e.preventDefault();
     
     // Don't change selection if this is a pinch gesture (2 touches)
     if (e.touches.length === 2) {
@@ -765,8 +772,6 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    e.preventDefault(); // Prevent scrolling while dragging
-
     if (e.touches.length === 1) {
       notePointerMove(e.touches[0].clientX, e.touches[0].clientY);
     }
@@ -774,6 +779,10 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
     if (e.touches.length >= 2 && pointerGestureRef.current) {
       pointerGestureRef.current.moved = true;
     }
+
+    const pastTap = !pointerGestureRef.current || pointerGestureRef.current.moved || e.touches.length >= 2;
+    if (!pastTap) return;
+    if (e.cancelable) e.preventDefault();
 
     // Handle pinch gestures for resizing - only if something is selected
     if (e.touches.length === 2 && initialPinchDistance > 0 && (selectedPokemonIndex !== null || isTrainerSelected || isTrainerNameSelected)) {
@@ -1499,14 +1508,27 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
                     }}
                   />
                   {selectedPokemonIndex === index && (
-                    <button 
-                      onClick={(e) => {
+                    <button
+                      type="button"
+                      className="remove-pokemon-btn"
+                      aria-label={`Remove ${pokemon.name}`}
+                      onMouseDown={(e) => e.stopPropagation()}
+                      onTouchStart={(e) => e.stopPropagation()}
+                      onTouchEnd={(e) => {
                         e.stopPropagation();
+                        removeTouchHandledRef.current = true;
                         handleRemovePokemon(index);
                       }}
-                      className="remove-pokemon-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (removeTouchHandledRef.current) {
+                          removeTouchHandledRef.current = false;
+                          return;
+                        }
+                        handleRemovePokemon(index);
+                      }}
                     >
-                      <X size={12} />
+                      <X size={14} />
                     </button>
                   )}
                 </div>
@@ -1874,9 +1896,16 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
           <div className="sprite-selector-modal" onClick={(e) => e.stopPropagation()}>
             <div className="sprite-selector-header">
               <h3>Choose Your Trainer Sprite</h3>
-              <button 
-                onClick={() => setShowSpriteSelector(false)}
+              <button
+                type="button"
                 className="close-btn"
+                aria-label="Close"
+                onClick={() => setShowSpriteSelector(false)}
+                onTouchEnd={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setShowSpriteSelector(false);
+                }}
               >
                 ×
               </button>
@@ -1965,8 +1994,14 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
               <h3>Choose a Background</h3>
               <button
                 type="button"
-                onClick={() => setShowBackgroundLibrary(false)}
                 className="close-btn"
+                aria-label="Close"
+                onClick={() => setShowBackgroundLibrary(false)}
+                onTouchEnd={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setShowBackgroundLibrary(false);
+                }}
               >
                 ×
               </button>

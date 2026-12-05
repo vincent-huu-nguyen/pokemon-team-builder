@@ -769,18 +769,20 @@
 
 .remove-pokemon-btn {
   position: absolute;
-  top: -8px;
-  right: -8px;
+  top: -10px;
+  right: -10px;
+  z-index: 3;
   background: #ff4757;
   color: white;
   border: none;
   border-radius: 50%;
-  width: 20px;
-  height: 20px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   transition: all 0.2s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
@@ -1261,6 +1263,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -1268,8 +1271,32 @@
 
 .sprite-selector-header h3 {
   margin: 0;
+  min-width: 0;
+  flex: 1;
   font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.close-btn {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease;
 }
 
 .sprite-selector-art-toggle {
@@ -1315,22 +1342,6 @@
 .sprite-selector-art-toggle .art-style-btn.active:hover {
   background: white;
   color: #5a67d8;
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 2rem;
-  cursor: pointer;
-  padding: 0;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
 }
 
 .close-btn:hover {
