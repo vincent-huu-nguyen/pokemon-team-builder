@@ -88,7 +88,7 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
   const [isDownloading, setIsDownloading] = useState(false);
   const [showSpriteSelector, setShowSpriteSelector] = useState(false);
   const [spriteSelectorArtStyle, setSpriteSelectorArtStyle] = useState<'pixel' | 'official'>('pixel');
-  const [layoutMode, setLayoutMode] = useState<LayoutMode>('card');
+  const [layoutMode, setLayoutMode] = useState<LayoutMode>('party');
   const [pokemonSizes, setPokemonSizes] = useState<{ [key: number]: number }>({});
   const [selectedPokemonIndex, setSelectedPokemonIndex] = useState<number | null>(null);
   const [isTrainerSelected, setIsTrainerSelected] = useState(false);
@@ -106,7 +106,9 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
   const [initialPinchDistance, setInitialPinchDistance] = useState(0);
   const [initialSize, setInitialSize] = useState(0);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
-  const [backgroundImage, setBackgroundImage] = useState<string>('');
+  const [backgroundImage, setBackgroundImage] = useState<string>(
+    () => backgroundLibrary.find((bg) => bg.name === 'Glacier')?.src ?? ''
+  );
   const [showBackgroundLibrary, setShowBackgroundLibrary] = useState(false);
   const [showBubbles, setShowBubbles] = useState(true);
   const [syncPageBackground, setSyncPageBackground] = useState(true);
