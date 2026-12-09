@@ -107,7 +107,7 @@ const TrainerCard: React.FC<TrainerCardProps> = ({
   const [initialSize, setInitialSize] = useState(0);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [backgroundImage, setBackgroundImage] = useState<string>(
-    () => backgroundLibrary.find((bg) => bg.name === 'Glacier')?.src ?? ''
+    () => backgroundLibrary.find((bg) => bg.name === 'Christmas Plaza')?.src ?? ''
   );
   const [showBackgroundLibrary, setShowBackgroundLibrary] = useState(false);
   const [showBubbles, setShowBubbles] = useState(true);

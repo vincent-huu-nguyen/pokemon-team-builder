@@ -1,6 +1,10 @@
 import arenaBg from '../assets/BackgroundImgs/arena.jpg';
 import canyonBg from '../assets/BackgroundImgs/canyon-bg.jpg';
 import caveBg from '../assets/BackgroundImgs/cave.jpg';
+import christmasHomeBg from '../assets/BackgroundImgs/christmas-home.jpg';
+import christmasParkBg from '../assets/BackgroundImgs/christmas-park.png';
+import christmasPlazaBg from '../assets/BackgroundImgs/christmas-plaza.jpg';
+import christmasTownBg from '../assets/BackgroundImgs/christmas-town.jpg';
 import cityBattleBg from '../assets/BackgroundImgs/city-battle-bg.png';
 import cityBg from '../assets/BackgroundImgs/city-bg.png';
 import cloudyGrassBg from '../assets/BackgroundImgs/cloudy-grass-bg.webp';
@@ -17,6 +21,7 @@ import grassBg from '../assets/BackgroundImgs/grass-bg.jpg';
 import nightCityBattleBg from '../assets/BackgroundImgs/night-city-battle-bg.png';
 import nightParkBg from '../assets/BackgroundImgs/night-park-bg.jpg';
 import pokemonGoBg from '../assets/BackgroundImgs/pokemon-go.jpg';
+import snowyTownBg from '../assets/BackgroundImgs/snowy-town.jpg';
 import sunsetParkBg from '../assets/BackgroundImgs/sunset-park-bg.jpg';
 import townBg from '../assets/BackgroundImgs/town-bg.jpg';
 import volcanoBg from '../assets/BackgroundImgs/volcano.jpg';
@@ -25,6 +30,10 @@ export const backgroundLibrary: { name: string; src: string }[] = [
   { name: 'Arena', src: arenaBg },
   { name: 'Canyon', src: canyonBg },
   { name: 'Cave', src: caveBg },
+  { name: 'Christmas Home', src: christmasHomeBg },
+  { name: 'Christmas Park', src: christmasParkBg },
+  { name: 'Christmas Plaza', src: christmasPlazaBg },
+  { name: 'Christmas Town', src: christmasTownBg },
   { name: 'City Battle', src: cityBattleBg },
   { name: 'City', src: cityBg },
   { name: 'Cloudy Grass', src: cloudyGrassBg },
@@ -41,6 +50,7 @@ export const backgroundLibrary: { name: string; src: string }[] = [
   { name: 'Night City Battle', src: nightCityBattleBg },
   { name: 'Night Park', src: nightParkBg },
   { name: 'Pokémon GO', src: pokemonGoBg },
+  { name: 'Snowy Town', src: snowyTownBg },
   { name: 'Sunset Park', src: sunsetParkBg },
   { name: 'Town', src: townBg },
   { name: 'Volcano', src: volcanoBg },
